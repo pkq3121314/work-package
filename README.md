@@ -90,3 +90,59 @@ YT67890 李四 13900002222 圆通 123456 B-05 1 2023-11-20 11:15
 ∼
 11
 1∼11，0为退出程序。用户根据主菜单选择相应编号，执行完毕后返回主菜单。
+
+3.3 数据结构设计
+实验内容涉及到多条记录的处理，使用单链表来存储，链表结点设计如下：
+
+// 包裹信息结构体
+struct Package {
+    string trackingNum; // 运单号 (主键)
+    string name;        // 收件人姓名
+    string phone;       // 手机号
+    string company;     // 快递公司
+    string pickupCode;  // 取件码 (特色)
+    string shelfLoc;    // 货架位置 (特色)
+    int status;         // 状态：0-待取，1-已取
+    string arriveTime;  // 入库时间
+};
+
+// 单链表节点
+struct Node {
+    Package data;
+    Node* next;
+};
+
+
+单链表结构中，每个节点的 next 作为指针域，用于存储其后续节点的地址。其他部分为数据域，存储结点中的包裹数据。
+
+3.4 函数设计
+
+void showMenu()	初始化界面，显示主菜单
+void addPackage()	录入新包裹信息
+void searchPackage()	按运单号/姓名/电话查询包裹
+void deletePackage()	删除指定运单号的包裹
+void modifyPackage()	修改指定包裹的信息
+void sortPackages()	对链表按入库时间降序排序
+void statistics()	统计包裹总数与取件情况
+void quickPickup()	特色功能：凭手机号/取件码取件
+void checkOverdue()	特色功能：查询所有待取包裹
+void loadFromFile()	从文件读取数据构建链表
+void saveToFile()	将链表数据写入文件保存
+string getCurrentTime()	获取当前系统时间
+string generatePickupCode()	随机生成6位取件码
+
+
+4. 详细设计
+4.1 各个函数的调用关系图
+main() 函数初始化后，通过 while(true) 和 switch-case 结构循环调用 showMenu()，根据用户输入分别调用各个功能函数。各功能函数执行完毕后退回主菜单。
+
+4.2 各个函数的功能描述
+
+4.2.1 初始化系统界面
+/**
+ * 在控制台界面输出系统名称及其各个功能模块的名称
+ */
+void showMenu() {
+    // 打印带边框的菜单信息，包含 1-11 和 0 退出
+}
+
