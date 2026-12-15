@@ -7,4 +7,5 @@ struct Package {
     string place;       // 位置 
     int status;         // 状态：0-待取，1-已取
     string time;        // 入库时间
+    Package* next;
 };
