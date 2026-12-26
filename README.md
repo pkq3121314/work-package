@@ -15,5 +15,15 @@
 环境要求：
 Windows / Linux / macOS；
 支持 C++17 的编译器（g++ / clang++ / MSVC）；
-CMake 3.10 及以上(可自选其他)；
+Visual Studio 2022 及以上、Dev-C++等(可自选其他)
+示例：
+方法一：Dev-C++
+1. 打开Dev-C++，点击文件→打开，选择 main.cpp。
+2. 按F9编译，按F11编译并运行。
+方法二：Visual Studio 2022
+1. 新建“空项目”，将main.cpp加入项目。
+2. 打开项目属性→C/C++ → 语言，将 C++ 语言标准设置为ISO C++17。
+3. 按Ctrl + F5运行程序。
+4. 把data.txt放在项目目录。
+
 
