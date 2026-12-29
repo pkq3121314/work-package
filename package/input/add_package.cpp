@@ -32,10 +32,9 @@ void addPackage() {
     cout << "请输入快递公司: ";
     cin >> newNode->company;
 
-    newNode->code = generatePickupCode();     // 生成取件码
-    newNode->place = generateShelfLocation(); // 分配货架位置
-    newNode->status = 0;                      // 待取件
-    newNode->time = getCurrentTime();         // 记录入库时间
+    assignUniqueCodeAndPlace(newNode->code, newNode->place); // 分配唯一取件码和空闲货架位置
+    newNode->status = 0;                                     // 待取件
+    newNode->time = getCurrentTime();                        // 记录入库时间
     newNode->next = nullptr;
 
     insertPackageTail(newNode);
