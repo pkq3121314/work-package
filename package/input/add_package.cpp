@@ -17,8 +17,18 @@ void addPackage() {
 
     cout << "请输入收件人姓名: ";
     cin >> newNode->name;
-    cout << "请输入手机号: ";
-    cin >> newNode->phone;
+
+    // 录入手机号并校验格式
+    while (true) {
+        cout << "请输入手机号: ";
+        cin >> newNode->phone;
+        if (!isValidPhone(newNode->phone)) {
+            cout << "【失败】手机号必须为 11 位纯数字，请重新输入！" << endl;
+        } else {
+            break;
+        }
+    }
+
     cout << "请输入快递公司: ";
     cin >> newNode->company;
 
