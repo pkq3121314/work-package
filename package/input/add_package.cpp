@@ -1,0 +1,26 @@
+// 录入新包裹信息并加入单链表
+void addPackage() {
+    Package* newNode = new Package;
+
+    cout << "\n--- 录入新包裹 ---" << endl;
+    cout << "请输入运单号: ";
+    cin >> newNode->number;
+    cout << "请输入收件人姓名: ";
+    cin >> newNode->name;
+    cout << "请输入手机号: ";
+    cin >> newNode->phone;
+    cout << "请输入快递公司: ";
+    cin >> newNode->company;
+
+    newNode->code = generatePickupCode();     // 生成取件码
+    newNode->place = generateShelfLocation(); // 分配货架位置
+    newNode->status = 0;                      // 待取件
+    newNode->time = getCurrentTime();         // 记录入库时间
+    newNode->next = nullptr;
+
+    insertPackageTail(newNode);
+
+    cout << "\n【成功】录入完成！" << endl;
+    cout << "取件码: " << newNode->code
+         << " | 货架位: " << newNode->place << endl;
+}
