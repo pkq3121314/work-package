@@ -3,8 +3,18 @@ void addPackage() {
     Package* newNode = new Package;
 
     cout << "\n--- 录入新包裹 ---" << endl;
-    cout << "请输入运单号: ";
-    cin >> newNode->number;
+
+    // 录入运单号并查重
+    while (true) {
+        cout << "请输入运单号: ";
+        cin >> newNode->number;
+        if (isNumberExists(newNode->number)) {
+            cout << "【失败】该运单号已存在，请重新输入！" << endl;
+        } else {
+            break;
+        }
+    }
+
     cout << "请输入收件人姓名: ";
     cin >> newNode->name;
     cout << "请输入手机号: ";
