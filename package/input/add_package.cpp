@@ -34,16 +34,23 @@ void addPackage() {
                 return;
             }
             if (!isValidPhone(newNode->phone)) {
-                cout << "【失败】手机号必须为 11 位纯数字，请重新输入！" << endl;
+                cout << "【失败】手机号必须为 1 开头的 11 位有效数字（13x-19x），请重新输入！" << endl;
             } else {
                 break;
             }
         }
 
-        newNode->company = selectCompany();                      // 选择快递公司
-        assignUniqueCodeAndPlace(newNode->code, newNode->place); // 分配唯一取件码和空闲货架位置
-        newNode->status = 0;                                     // 待取件
-        newNode->time = getCurrentTime();                        // 记录入库时间
+        newNode->company = selectCompany(); // 选择快递公司
+
+        // 分配唯一取件码和空闲货架位置，满库时拒绝入库
+        if (!assignUniqueCodeAndPlace(newNode->code, newNode->place)) {
+            delete newNode; // 满库中止时释放节点，防止内存泄漏
+            cout << "【失败】驿站货架已满（520/520），无法继续入库！" << endl;
+            return;
+        }
+
+        newNode->status = 0;              // 待取件
+        newNode->time = getCurrentTime(); // 记录入库时间
         newNode->next = nullptr;
 
         insertPackageTail(newNode);
