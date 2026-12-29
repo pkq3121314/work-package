@@ -39,9 +39,7 @@ void addPackage() {
         }
     }
 
-    cout << "请输入快递公司: ";
-    cin >> newNode->company;
-
+    newNode->company = selectCompany();                      // 选择快递公司
     assignUniqueCodeAndPlace(newNode->code, newNode->place); // 分配唯一取件码和空闲货架位置
     newNode->status = 0;                                     // 待取件
     newNode->time = getCurrentTime();                        // 记录入库时间
