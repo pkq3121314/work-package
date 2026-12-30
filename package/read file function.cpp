@@ -10,7 +10,6 @@ void loadFromFile() {
         return;
     }
   
-  // 清空当前链表
     while (head != nullptr) {
         Package* temp = head;
         head = head->next;
@@ -38,13 +37,7 @@ void loadFromFile() {
             newNode->time = pkg.time;
             newNode->next = nullptr;
 
-            if (head == nullptr) {
-                head = newNode;
-            } else {
-                Package* temp = head;
-                while (temp->next != nullptr) temp = temp->next;
-                temp->next = newNode;
-            }
+
             count++;
         }
     }
